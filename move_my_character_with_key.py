@@ -1,6 +1,5 @@
 from pico2d import *
 
-
 width = 800
 height = 600
 
@@ -13,16 +12,34 @@ y = TUK_HEIGHT//2
 lastDirX = 0
 dirX = 0
 dirY = 0
-
+frame = 0
+elapsed = 0
 open_canvas(TUK_WIDTH, TUK_HEIGHT)
 
 background = load_image('TUK_GROUND.png')
 sheet = load_image('animation_sheet.png')
 
 def draw_character():
-    sheet.clip_draw(131, 9, 35, 79, x, y)
-    pass
+    global dirX, dirY, frame, elapsed
 
+    animIndex = 0
+    isMoving = dirX != 0 or dirY != 0
+
+    if not isMoving and lastDirX != 0:
+        animIndex = 0 if lastDirX > 0 else 1
+
+    if isMoving:
+        if dirX != 0:
+            animIndex = 2 if dirX > 0 else 3
+        else:
+            animIndex = 2 if lastDirX >= 0 else 3
+
+    sheet.clip_draw(1 + 100*frame, 1 + 100*(3-animIndex),100, 100, x, y)
+    elapsed += 0.01
+    if elapsed >= 4/60:
+        frame = (frame+1)%8
+        elapsed = 0
+    pass
 
 def draw_scene():
     clear_canvas()
