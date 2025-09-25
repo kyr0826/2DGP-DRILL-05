@@ -10,6 +10,7 @@ TUK_HEIGHT = 720
 running = True
 x = TUK_WIDTH//2
 y = TUK_HEIGHT//2
+lastDirX = 0
 dirX = 0
 dirY = 0
 
@@ -32,7 +33,7 @@ def draw_scene():
 
 
 def handle_events():
-    global running, dirX, dirY
+    global running, dirX, dirY, lastDirX
 
     events = get_events()
     for event in events:
@@ -51,8 +52,12 @@ def handle_events():
                 dirY += 1
         elif event.type == SDL_KEYUP:
             if event.key == SDLK_RIGHT:
+                if dirX - 1 == 0:
+                    lastDirX = dirX
                 dirX -= 1
             elif event.key == SDLK_LEFT:
+                if dirX + 1 == 0:
+                    lastDirX = dirX
                 dirX += 1
             elif event.key == SDLK_UP:
                 dirY += 1
