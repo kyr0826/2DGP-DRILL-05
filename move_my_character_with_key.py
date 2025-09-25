@@ -19,6 +19,7 @@ background = load_image('TUK_GROUND.png')
 sheet = load_image('animation_sheet.png')
 
 def draw_character():
+    sheet.clip_draw(131, 9, 35, 79, x, y)
     pass
 
 
@@ -31,9 +32,48 @@ def draw_scene():
 
 
 def handle_events():
+    global running, dirX, dirY
+
+    events = get_events()
+    for event in events:
+        if event.type == SDL_QUIT:
+            running = False
+        elif event.type == SDL_KEYDOWN:
+            if event.key == SDLK_ESCAPE:
+                running = False
+            elif event.key == SDLK_RIGHT:
+                dirX += 1
+            elif event.key == SDLK_LEFT:
+                dirX -= 1
+            elif event.key == SDLK_UP:
+                dirY -= 1
+            elif event.key == SDLK_DOWN:
+                dirY += 1
+        elif event.type == SDL_KEYUP:
+            if event.key == SDLK_RIGHT:
+                dirX -= 1
+            elif event.key == SDLK_LEFT:
+                dirX += 1
+            elif event.key == SDLK_UP:
+                dirY += 1
+            elif event.key == SDLK_DOWN:
+                dirY -= 1
     pass
 
 def update_pos():
+    global x, y, dirX, dirY
+    global TUK_WIDTH, TUK_HEIGHT
+    x += dirX * 5
+    if x > TUK_WIDTH - 20:
+        x = TUK_WIDTH - 20
+    if x < 20:
+        x = 20
+
+    y -= dirY * 5
+    if y > TUK_HEIGHT - 30:
+        y = TUK_HEIGHT - 30
+    if y < 30:
+        y = 30
     pass
 
 
