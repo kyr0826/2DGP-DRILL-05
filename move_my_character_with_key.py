@@ -48,7 +48,6 @@ def draw_scene():
     update_canvas()
     delay(0.01)
 
-
 def handle_events():
     global running, dirX, dirY, lastDirX
 
